@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "functions/**",
+      ".firebaserc"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/submitDeliveryRequest",
+        "function": "submitDeliveryRequest"
+      },
+      {
+        "source": "/api/generateConfirmationMessage",
+        "function": "generateConfirmationMessage"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ],
+      "runtime": "nodejs20"
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
